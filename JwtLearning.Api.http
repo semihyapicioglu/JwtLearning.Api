@@ -1,0 +1,56 @@
+@JwtLearning.Api_HostAddress = http://localhost:5295
+
+GET {{JwtLearning.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+### Register user
+POST {{JwtLearning.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "StrongPassword123!"
+}
+
+###
+
+### Register the same email again
+POST {{JwtLearning.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "StrongPassword123!"
+}
+
+###
+
+### Login with correct password
+POST {{JwtLearning.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ada@example.com",
+  "password": "StrongPassword123!"
+}
+
+###
+
+### Login with incorrect password
+POST {{JwtLearning.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ada@example.com",
+  "password": "WrongPassword123!"
+}
+
+###
+
+### Get authenticated user
+GET {{JwtLearning.Api_HostAddress}}/api/me
+Authorization: Bearer <access-token>
