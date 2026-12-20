@@ -1,5 +1,6 @@
 using JwtLearning.Api.Data;
 using JwtLearning.Api.DTOs;
+using JwtLearning.Api.Endpoints;
 using JwtLearning.Api.Models;
 using JwtLearning.Api.Services;
 using JwtLearning.Api.Configuration;
@@ -60,6 +61,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddSingleton<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
 var app = builder.Build();
@@ -67,7 +69,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    dbContext.Database.EnsureCreated();
+    dbContext.Database.Migrate();
 }
 
 if (app.Environment.IsDevelopment())
@@ -137,5 +139,7 @@ app.MapGet("/api/me", (ClaimsPrincipal user) =>
     .WithSummary("Returns the authenticated user's JWT claims")
     .Produces(StatusCodes.Status200OK)
     .Produces(StatusCodes.Status401Unauthorized);
+
+app.MapNoteEndpoints();
 
 app.Run();

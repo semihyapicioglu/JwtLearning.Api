@@ -54,3 +54,38 @@ Content-Type: application/json
 ### Get authenticated user
 GET {{JwtLearning.Api_HostAddress}}/api/me
 Authorization: Bearer <access-token>
+
+###
+
+### Create a note for the authenticated user
+POST {{JwtLearning.Api_HostAddress}}/api/notes
+Authorization: Bearer <access-token>
+Content-Type: application/json
+
+{
+  "title": "My first note",
+  "content": "Only my account should be able to read this."
+}
+
+###
+
+### Get notes for the authenticated user
+GET {{JwtLearning.Api_HostAddress}}/api/notes
+Authorization: Bearer <access-token>
+
+###
+
+### Get one of the authenticated user's notes
+GET {{JwtLearning.Api_HostAddress}}/api/notes/1
+Authorization: Bearer <access-token>
+
+###
+
+### Getting another user's note or a missing note returns 404
+GET {{JwtLearning.Api_HostAddress}}/api/notes/999999
+Authorization: Bearer <access-token>
+
+###
+
+### Listing notes without a token returns 401
+GET {{JwtLearning.Api_HostAddress}}/api/notes
